@@ -1,0 +1,122 @@
+<div class="card">
+  <div class="head">
+    <h2 class="title">Reactive Form</h2>
+    <p class="sub">Complete all required fields properly.</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+
+    <!-- Username -->
+    <div class="field">
+      <label class="label">Username</label>
+      <input type="text" class="input-box"
+             formControlName="username"
+             placeholder="Enter username"
+             [class.is-invalid]="isInvalid('username')" />
+      <small class="error" *ngIf="isInvalid('username')">
+        Minimum 4 characters required.
+      </small>
+    </div>
+
+    <!-- Email -->
+    <div class="field">
+      <label class="label">Email</label>
+      <input type="email" class="input-box"
+             formControlName="email"
+             placeholder="Enter email"
+             [class.is-invalid]="isInvalid('email')" />
+      <small class="error" *ngIf="isInvalid('email')">
+        Enter a valid email.
+      </small>
+    </div>
+
+    <!-- Password -->
+    <div class="field">
+      <label class="label">Password</label>
+      <input type="password" class="input-box"
+             formControlName="password"
+             placeholder="Enter password"
+             [class.is-invalid]="isInvalid('password')" />
+      <small class="error" *ngIf="isInvalid('password')">
+        Min 6 chars, upper, lower & number required.
+      </small>
+    </div>
+
+    <!-- Role -->
+    <div class="field">
+      <label class="label">Role</label>
+      <select class="input-box"
+              formControlName="role"
+              [class.is-invalid]="isInvalid('role')">
+        <option value="">Select role</option>
+        <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+      </select>
+    </div>
+
+    <!-- Gender -->
+    <div class="field">
+      <label class="label">Gender</label>
+      <div class="radio-group">
+        <label class="radio-card">
+          <input type="radio" value="Male" formControlName="gender" />
+          <span>Male</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" value="Female" formControlName="gender" />
+          <span>Female</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="field">
+      <label class="label">Status</label>
+      <div class="radio-group">
+        <label class="radio-card">
+          <input type="radio" value="Permanent" formControlName="status" />
+          <span>Permanent</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" value="Probationary" formControlName="status" />
+          <span>Probationary</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Comments -->
+    <div class="field">
+      <label class="label">Comments</label>
+      <textarea class="textarea"
+                formControlName="comments"
+                placeholder="Enter comments"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn" type="submit" [disabled]="form.invalid">
+      Submit
+    </button>
+
+    <p class="footnote">
+      Tip: Button will enable once all required fields are valid.
+    </p>
+
+  </form>
+
+  <!-- Success message -->
+  <div class="success" *ngIf="submitted">
+    ✅ Submitted successfully!
+  </div>
+
+  <!-- Submitted data summary -->
+  <div class="summary" *ngIf="lastSubmitted">
+    <div class="summary-title">Submitted Data</div>
+    <ul class="summary-list">
+      <li><span>Username:</span> {{ lastSubmitted.username }}</li>
+      <li><span>Email:</span> {{ lastSubmitted.email }}</li>
+      <li><span>Role:</span> {{ lastSubmitted.role }}</li>
+      <li><span>Gender:</span> {{ lastSubmitted.gender }}</li>
+      <li><span>Status:</span> {{ lastSubmitted.status }}</li>
+      <li><span>Comments:</span> {{ lastSubmitted.comments || '—' }}</li>
+    </ul>
+  </div>
+</div>
